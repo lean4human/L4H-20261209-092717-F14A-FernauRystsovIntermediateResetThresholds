@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-092717-F14A-FernauRystsovIntermediateResetThresholds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $r,s,m$ be nonnegative integers with\n$$\n\\max(r,s)\\le m\\le r+s.\n$$\nFor every such triple, do there exist two complete deterministic finite automata $A_1$ and $A_2$ over a common alphabet such that\n$$\n\\operatorname{rt}(A_1)=r,\\qquad\n\\operatorname{rt}(A_2)=s,\\qquad\n\\operatorname{rt}(A_1\\times A_2)=m?\n$$",
+          "title": "Fernau–Rystsov’s question on intermediate reset thresholds of DFA direct products",
+          "value": "Together with Proposition 7, interval attainment determines exactly which finite reset thresholds a synchronous product can have when the two factor thresholds are prescribed."
+        },
+        "zh": {
+          "statement": "设 $r,s,m$ 是满足\n$$\n\\max(r,s)\\le m\\le r+s\n$$\n的非负整数。对每组这样的三元组，是否都存在两个使用同一字母表的完全确定性有限自动机 $A_1$ 和 $A_2$，使得\n$$\n\\operatorname{rt}(A_1)=r,\\qquad\n\\operatorname{rt}(A_2)=s,\\qquad\n\\operatorname{rt}(A_1\\times A_2)=m?\n$$",
+          "title": "Fernau–Rystsov 关于 DFA 直积的中间复位阈值问题",
+          "value": "结合命题 7，区间可达性完整确定了给定两个因子的复位阈值时，同步直积可能取得的全部有限复位阈值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Henning Fernau",
+          "Igor Rystsov"
+        ],
+        "locator": "arXiv:2611.09136v1, §7, p. 19, second bullet. The same version states an affirmative answer in §4.1, Proposition 24, p. 10. The bounds are Proposition 7, pp. 5–6.",
+        "path": "README.md",
+        "prior_credit": "Fernau and Rystsov pose the question in §7. Their Proposition 24 states that every admissible triple is realized by partially ordered DFA, which implies the requested existence for general DFA. The preceding text points to a construction combining the preceding example with Example 9. TrureTuring supplies a full Lean proof using two finite chains over a shared binary alphabet.",
+        "revision": "ca7bca5c84ae9acf9087a6980595db12736d7dec",
+        "sha256": "a1497ad4f5cce198fc3c7bcc64a6623319f90e3330df5aca581479f10e232f52"
+      },
+      "state": "preparing",
+      "target_digest": "41904ef8431b47282809319ab7515d9fef6d3fd5214e1fc991d5da9b125d652d"
+    }
+  }
 }
