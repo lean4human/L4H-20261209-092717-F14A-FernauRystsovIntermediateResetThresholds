@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $r,s,m$ be nonnegative integers with\n$$\n\\max(r,s)\\le m\\le r+s.\n$$",
+      "id": "interval-quantifiers",
+      "lean_fragment": "∀ r s m : ℕ, max r s ≤ m → m ≤ r + s →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The common alphabet $\\Sigma$ and the two state sets $Q_1,Q_2$ are finite and nonempty. Each transition function $\\delta_i:Q_i\\times\\Sigma\\to Q_i$ is total.",
+      "id": "automata-domains",
+      "lean_fragment": "∃ (α Q₁ Q₂ : Type) (A : DFA α Q₁) (B : DFA α Q₂),\n      Finite α ∧ Nonempty α ∧ Finite Q₁ ∧ Nonempty Q₁ ∧ Finite Q₂ ∧ Nonempty Q₂",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The synchronous direct product has states $Q_1\\times Q_2$ and applies the same letter $a$ in both coordinates, sending $(q_1,q_2)$ to $(\\delta_1(q_1,a),\\delta_2(q_2,a))$.",
+      "id": "synchronous-product",
+      "lean_fragment": "FernauRystsov.HasResetThreshold (A.inter B) m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reset threshold $\\operatorname{rt}(A)$ is the minimum length of a word that maps the entire state set of $A$ to a singleton. The empty word is allowed.",
+      "id": "reset-witness",
+      "lean_fragment": "∃ w : List α, w.length = n ∧\n    (∃ q : Q, (fun p => A.evalFrom p w) '' Set.univ = {q})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reset threshold $\\operatorname{rt}(A)$ is the minimum length of a word that maps the entire state set of $A$ to a singleton.",
+      "id": "reset-minimality",
+      "lean_fragment": "∀ v : List α, (∃ q : Q, (fun p => A.evalFrom p v) '' Set.univ = {q}) → n ≤ v.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such triple, do there exist two complete deterministic finite automata $A_1$ and $A_2$ over a common alphabet such that\n$$\n\\operatorname{rt}(A_1)=r,\\qquad\n\\operatorname{rt}(A_2)=s,\\qquad\n\\operatorname{rt}(A_1\\times A_2)=m?\n$$",
+      "id": "joint-attainment",
+      "lean_fragment": "FernauRystsov.HasResetThreshold A r ∧ FernauRystsov.HasResetThreshold B s ∧\n        FernauRystsov.HasResetThreshold (A.inter B) m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Henning Fernau and Igor Rystsov. Shortest Synchronizing Words on Product Automata. arXiv:2611.09136v1 (2026). DOI 10.48550/arXiv.2611.09136. §7, p. 19, second bullet. Proposition 7 gives the bounds. Proposition 24 of the same version states attainment with partially ordered factors.",
+      "id": "source-attribution",
+      "lean_fragment": "/-- Fernau and Rystsov, §7, second bullet. `DFA.inter` has the synchronous\ndirect product transition on the Cartesian product of the state sets. -/\ndef wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ca7bca5c84ae9acf9087a6980595db12736d7dec",
+  "reading": {
+    "en": {
+      "contribution": "The formalization requires witnesses and minimality for all three reset lengths, including the empty word. The fixed Lean proof constructs two finite chains over one binary alphabet and proves the product's lower bound by a potential function.",
+      "credit": "Henning Fernau and Igor Rystsov pose the question in arXiv:2611.09136v1, §7, p. 19, second bullet. Their Proposition 24 on p. 10 states the affirmative result with partially ordered witnesses and points to a construction using Example 9. TrureTuring supplies the formal proof in FernauRystsovIntermediateReset.result.",
+      "motivation": "Proposition 7 constrains a direct product's shortest reset length between the maximum and sum of the factor lengths. Attainment determines the exact range when both factor thresholds are fixed.",
+      "statement": "Let $r,s,m$ be nonnegative integers with\n$$\n\\max(r,s)\\le m\\le r+s.\n$$\nFor every such triple, do there exist two complete deterministic finite automata $A_1$ and $A_2$ over a common alphabet such that\n$$\n\\operatorname{rt}(A_1)=r,\\qquad\n\\operatorname{rt}(A_2)=s,\\qquad\n\\operatorname{rt}(A_1\\times A_2)=m?\n$$",
+      "title": "Fernau–Rystsov’s question on intermediate reset thresholds of DFA direct products"
+    },
+    "zh": {
+      "contribution": "冻结目标对三个阈值分别要求长度恰当的复位词及最短性，并允许空词。固定的 Lean 证明用共同二字母表上的两条有限链构造见证，以势函数证明直积词长的下界。",
+      "credit": "Henning Fernau 与 Igor Rystsov 在 arXiv:2611.09136v1 第 19 页第 7 节第二条提出此问。同版第 10 页命题 24 陈述了用偏序自动机实现所有允许值的结果，其前文指出可结合例 9 构造。TrureTuring 的 FernauRystsovIntermediateReset.result 给出形式化证明。",
+      "motivation": "命题 7 用两个因子的复位阈值的最大值与和值约束直积阈值。逐一构造区间内的所有值，就能确定因子阈值给定时直积阈值的精确范围。",
+      "statement": "设 $r,s,m$ 是满足\n$$\n\\max(r,s)\\le m\\le r+s\n$$\n的非负整数。对每组这样的三元组，是否都存在两个使用同一字母表的完全确定性有限自动机 $A_1$ 和 $A_2$，使得\n$$\n\\operatorname{rt}(A_1)=r,\\qquad\n\\operatorname{rt}(A_2)=s,\\qquad\n\\operatorname{rt}(A_1\\times A_2)=m?\n$$",
+      "title": "Fernau–Rystsov 关于 DFA 直积的中间复位阈值问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-092717-F14A-FernauRystsovIntermediateResetThresholds",
+  "review_scope": {
+    "boundary_cases": "The bounds are inclusive. At zero threshold the empty word forces a singleton factor and the product threshold equals the other factor's. When both factors have threshold zero, the product also has threshold zero.",
+    "correspondence": {
+      "conclusion": "For each triple within those bounds, the pair of witnesses simultaneously has reset thresholds r and s and its synchronous direct product has threshold m.",
+      "correspondence": "The alphabet and state types are existential. The DFA transitions are total and DFA.inter applies the same letter to both coordinates. Each threshold has an exact-length singleton-image witness and a lower bound on every resetting word.",
+      "definitions": "Section 2, p. 3 defines complete deterministic semiautomata, finite words including the empty word, singleton-image synchronization, minimum reset lengths and synchronous direct product over a shared alphabet.",
+      "hypotheses": "The target fixes nonnegative r, s and m with max r s ≤ m ≤ r + s. The two automata have total transitions on nonempty finite state sets and share a nonempty finite alphabet.",
+      "reviewer": "site-review-ziX51YzanraEghIbwbahzGPLHm_ll3covF41dhpV4N0",
+      "scope": "This is the general finite DFA existence statement of §7 bullet two. Proposition 24 gives witnesses in the partially ordered subclass. Section 7's endpoint criteria, Mealy questions and prefix optimization concern separate statements.",
+      "source_statement": "ArXiv:2611.09136v1, §7, p. 19, bullet two asks whether each value between the bounds of Proposition 7 is attained. Proposition 24 explicitly prescribes both factor thresholds and gives witnesses for each allowed product threshold."
+    },
+    "dependencies": "Mathlib.Computability.DFA provides total transitions, list evaluation and the synchronous product. The two references in the paper are Proposition 7 for necessity and Proposition 24 for written attainment. The fixed Lean proof provides witnesses and minimality separately.",
+    "domains": "The length parameters are natural numbers. A common nonempty finite alphabet and two nonempty finite state types support the complete deterministic witnesses.",
+    "nonvacuity": "Every threshold assertion contains an actual word and a singleton image, so the comparison over shorter resets cannot make the threshold true for a nonsynchronizable automaton.",
+    "preparer": "site-publication-ca7bca5c84ae9acf9087a6980595db12736d7dec",
+    "reviewer": "site-review-ziX51YzanraEghIbwbahzGPLHm_ll3covF41dhpV4N0",
+    "source_sha256": "a1497ad4f5cce198fc3c7bcc64a6623319f90e3330df5aca581479f10e232f52",
+    "target_digest": "41904ef8431b47282809319ab7515d9fef6d3fd5214e1fc991d5da9b125d652d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Henning Fernau",
+      "Igor Rystsov"
+    ],
+    "locator": "arXiv:2611.09136v1, §7, p. 19, second bullet. The same version states an affirmative answer in §4.1, Proposition 24, p. 10. The bounds are Proposition 7, pp. 5–6.",
+    "path": "README.md",
+    "prior_credit": "Fernau and Rystsov pose the question in §7. Their Proposition 24 states that every admissible triple is realized by partially ordered DFA, which implies the requested existence for general DFA. The preceding text points to a construction combining the preceding example with Example 9. TrureTuring supplies a full Lean proof using two finite chains over a shared binary alphabet.",
+    "revision": "ca7bca5c84ae9acf9087a6980595db12736d7dec",
+    "sha256": "a1497ad4f5cce198fc3c7bcc64a6623319f90e3330df5aca581479f10e232f52"
+  },
+  "source_digest": "a1497ad4f5cce198fc3c7bcc64a6623319f90e3330df5aca581479f10e232f52",
+  "sources": {
+    "README.md": {
+      "sha256": "a1497ad4f5cce198fc3c7bcc64a6623319f90e3330df5aca581479f10e232f52"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Computability.DFA\nimport Mathlib.Data.Fintype.EquivFin\n\n/-- Some word of length `n` maps the entire state set to a singleton, and\nevery word with singleton image has length at least `n`. -/\ndef FernauRystsov.HasResetThreshold {α Q : Type} (A : DFA α Q) (n : ℕ) : Prop :=\n  ∃ w : List α, w.length = n ∧\n    (∃ q : Q, (fun p => A.evalFrom p w) '' Set.univ = {q}) ∧\n    ∀ v : List α, (∃ q : Q, (fun p => A.evalFrom p v) '' Set.univ = {q}) → n ≤ v.length\n\n/-- Fernau and Rystsov, §7, second bullet. `DFA.inter` has the synchronous\ndirect product transition on the Cartesian product of the state sets. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r s m : ℕ, max r s ≤ m → m ≤ r + s →\n    ∃ (α Q₁ Q₂ : Type) (A : DFA α Q₁) (B : DFA α Q₂),\n      Finite α ∧ Nonempty α ∧ Finite Q₁ ∧ Nonempty Q₁ ∧ Finite Q₂ ∧ Nonempty Q₂ ∧\n        FernauRystsov.HasResetThreshold A r ∧ FernauRystsov.HasResetThreshold B s ∧\n        FernauRystsov.HasResetThreshold (A.inter B) m\n",
+    "state": "preparing",
+    "target_digest": "41904ef8431b47282809319ab7515d9fef6d3fd5214e1fc991d5da9b125d652d"
+  },
+  "target_id": "proposition"
+}
