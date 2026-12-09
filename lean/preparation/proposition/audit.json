@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both inequalities are weak. If a factor has threshold zero the endpoints coincide at the other factor threshold.",
+      "clause": "interval-quantifiers",
+      "conclusion": "Each triple meeting both bounds must admit a pair with the prescribed factor lengths and the selected product length.",
+      "definitions": "The lower endpoint is the maximum of the two factor lengths and the upper endpoint is their natural-number sum.",
+      "dependencies": "Proposition 7 supplies the bounds for the synchronous product. Section 7 bullet two asks for the converse existence direction.",
+      "hypotheses": "The two implications require max r s ≤ m and m ≤ r + s with the same inclusive inequality directions as the display.",
+      "nonvacuity": "For all r and s the maximum is at most the sum, so there is always an admissible product length to consider.",
+      "quantifiers": "The universal binders range over each prescribed triple of natural numbers before any automaton is chosen.",
+      "scope_and_credit": "Fernau and Rystsov pose the finite interval question in §7 and state its affirmative answer with partially ordered witnesses in Proposition 24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A factor state type can be a singleton when its threshold is zero. An alphabet with one letter is also permitted.",
+      "clause": "automata-domains",
+      "conclusion": "The automata supplied for the triple have complete transitions on finite nonempty state sets over a common nonempty finite alphabet.",
+      "definitions": "Finite and Nonempty give the three set conditions. DFA.step is a total function from a state and a letter to a state.",
+      "dependencies": "The pinned Mathlib DFA structure has fields step, start and accept. Any chosen start and accepting set extend a nonempty semiautomaton for this purpose.",
+      "hypotheses": "Both A and B take the same alphabet type α. Finiteness and nonemptiness constrain each of the existential witnesses.",
+      "nonvacuity": "Bool and Fin (r + 1), Fin (s + 1) give finite inhabited types for all triples, including r = s = 0.",
+      "quantifiers": "After the two inequalities, the target chooses one alphabet, two state types and two DFAs for the given triple.",
+      "scope_and_credit": "The total semiautomaton and nonempty alphabet come from §2. A finite reset threshold itself entails that the state set contains a state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a factor with one state every letter fixes that coordinate, so product word evaluation is equivalent to evaluation on the other factor.",
+      "clause": "synchronous-product",
+      "conclusion": "The exact threshold m is tested on the simultaneous product of the witnesses on the full Cartesian state set.",
+      "definitions": "Mathlib DFA.inter uses Q₁ × Q₂ and takes a single letter to the two coordinate transitions specified in §2.",
+      "dependencies": "DFA.inter defines the coordinatewise transition and DFA.evalFrom folds that transition over the entire input word. The accept field is unused.",
+      "hypotheses": "The two factors use the same alphabet α, so every product letter can be applied simultaneously to both coordinates.",
+      "nonvacuity": "The product state set is inhabited because each factor state set is inhabited. A product reset must reach a genuine product state.",
+      "quantifiers": "The product is built from the exact two chosen witnesses. Evaluation tests all states of their Cartesian product.",
+      "scope_and_credit": "This is the direct product × defined by Fernau and Rystsov in §2 and used in Propositions 7 and 24.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list evaluates as the identity. It has singleton image exactly when the state set has a single element.",
+      "clause": "reset-witness",
+      "conclusion": "A reset word of length exactly n is supplied. This conjunct establishes attainment of the stated factor or product threshold.",
+      "definitions": "The image under evalFrom of Set.univ is exactly the singleton {q}, implementing the paper's cardinality-one condition.",
+      "dependencies": "List α represents the free monoid of finite words. DFA.evalFrom uses the word transitions and List.length counts the letters.",
+      "hypotheses": "The automaton has total transitions and a nonempty state set. The reset test uses all of that set independently of the designated start state.",
+      "nonvacuity": "Existence of the state q and equality with {q} require an actual singleton image for the claimed witness.",
+      "quantifiers": "There is a finite word w and a state q reached by applying w from every initial state in the entire state set.",
+      "scope_and_credit": "The singleton-image condition and the inclusion of the empty word follow the definitions in §2 on printed page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal comparison includes the empty word. If it resets, n ≤ 0 forces n = 0.",
+      "clause": "reset-minimality",
+      "conclusion": "Each resetting word has length at least n, which makes the attained value n the true minimum.",
+      "definitions": "The shortest reset length is represented by an exact-length singleton-image witness and a lower bound on every singleton-image word.",
+      "dependencies": "The predicate shares the same singleton-image expression in its existence and minimality clauses, using List.length in both.",
+      "hypotheses": "The lower bound applies whenever the full state image under v is a singleton, regardless of its terminal state.",
+      "nonvacuity": "The witness conjunct supplies a word satisfying the premise of the comparison. Nonsynchronizable automata cannot witness finite n.",
+      "quantifiers": "All finite lists v are tested. Any singleton terminal state for v suffices to bring v under the lower bound.",
+      "scope_and_credit": "Section 2 assigns an infinite threshold to nonsynchronizable automata. The natural numbers in §7 bullet two concern finite attainment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When one length is zero the corresponding state type is a singleton and the conjunction reduces to realizing the other factor's length for the product.",
+      "clause": "joint-attainment",
+      "conclusion": "The factors realize r and s in the displayed order and their own synchronous product realizes m.",
+      "definitions": "HasResetThreshold requires the exact shortest reset length for each factor and for their DFA.inter product.",
+      "dependencies": "Proposition 24 yields the required witnesses by forgetting partial order. Proposition 7 independently establishes necessity of the interval.",
+      "hypotheses": "The choices share the alphabet and have finite nonempty domains. The interval bounds precede the choices.",
+      "nonvacuity": "Each of the three threshold predicates has its own reset witness and a proof of minimality over all input words.",
+      "quantifiers": "A single existential pair witnesses the conjunction of all three equalities, for every triple satisfying the two bounds.",
+      "scope_and_credit": "The target answers §7 bullet two for general DFA. The endpoint criteria in bullet one refer to a given pair and form separate questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Proposition 24 states weak inequalities. The formal construction also handles a zero threshold with a one-state chain and the empty reset word.",
+      "clause": "source-attribution",
+      "conclusion": "The written result entails the affirmative answer. The Lean submission proves wishpool_target_prop itself by invoking the pinned formal theorem.",
+      "definitions": "Although Proposition 24 names each alphabet separately, its product uses §2's shared-alphabet definition of ×.",
+      "dependencies": "The paper points to its preceding construction and Example 9. The formal proof uses TrureTuring's FernauRystsovIntermediateReset.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "hypotheses": "Proposition 24 uses the same two inequalities. Partial order is a property of its constructed witnesses and can be dropped for the target.",
+      "nonvacuity": "The paper's written proposition asserts witness existence. The formal construction supplies a shared binary alphabet and explicit nonempty state types.",
+      "quantifiers": "Proposition 24 fixes two factor thresholds and an allowed product threshold before choosing partially ordered witnesses.",
+      "scope_and_credit": "Fernau and Rystsov receive credit for the question and the written result. TrureTuring supplies the fixed Lean proof of the same attainment statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b88e4318e09bbb6cb1c35436e511762cd62dd03db4482c2a28d4e04ec34d3335",
+  "repository": "lean4human/L4H-20261209-092717-F14A-FernauRystsovIntermediateResetThresholds",
+  "reviewer_operation": "site-review-ziX51YzanraEghIbwbahzGPLHm_ll3covF41dhpV4N0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README statement and assumptions cover each triple of nonnegative lengths in the closed interval of Proposition 7, the common finite nonempty alphabet, both finite nonempty state sets, total transitions, the shared-letter product, and each of the three exact shortest reset lengths. Section 2 includes the empty word and defines a reset by singleton image of the entire state set. The Lean statement preserves both the reset witness and the lower bound on all reset words, including length zero. The second bullet of §7 is the question being formalized. Proposition 24 of the same paper entails its affirmative answer and is credited separately from the pinned TrureTuring Lean proof.",
+  "source_digest": "a1497ad4f5cce198fc3c7bcc64a6623319f90e3330df5aca581479f10e232f52",
+  "target_id": "proposition"
+}
