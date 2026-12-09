@@ -24,6 +24,30 @@
           "value": "结合命题 7，区间可达性完整确定了给定两个因子的复位阈值时，同步直积可能取得的全部有限复位阈值。"
         }
       },
+      "review": {
+        "boundary_cases": "The bounds are inclusive. At zero threshold the empty word forces a singleton factor and the product threshold equals the other factor's. When both factors have threshold zero, the product also has threshold zero.",
+        "correspondence": {
+          "conclusion": "For each triple within those bounds, the pair of witnesses simultaneously has reset thresholds r and s and its synchronous direct product has threshold m.",
+          "correspondence": "The alphabet and state types are existential. The DFA transitions are total and DFA.inter applies the same letter to both coordinates. Each threshold has an exact-length singleton-image witness and a lower bound on every resetting word.",
+          "definitions": "Section 2, p. 3 defines complete deterministic semiautomata, finite words including the empty word, singleton-image synchronization, minimum reset lengths and synchronous direct product over a shared alphabet.",
+          "hypotheses": "The target fixes nonnegative r, s and m with max r s ≤ m ≤ r + s. The two automata have total transitions on nonempty finite state sets and share a nonempty finite alphabet.",
+          "reviewer": "site-review-ziX51YzanraEghIbwbahzGPLHm_ll3covF41dhpV4N0",
+          "scope": "This is the general finite DFA existence statement of §7 bullet two. Proposition 24 gives witnesses in the partially ordered subclass. Section 7's endpoint criteria, Mealy questions and prefix optimization concern separate statements.",
+          "source_statement": "ArXiv:2611.09136v1, §7, p. 19, bullet two asks whether each value between the bounds of Proposition 7 is attained. Proposition 24 explicitly prescribes both factor thresholds and gives witnesses for each allowed product threshold."
+        },
+        "dependencies": "Mathlib.Computability.DFA provides total transitions, list evaluation and the synchronous product. The two references in the paper are Proposition 7 for necessity and Proposition 24 for written attainment. The fixed Lean proof provides witnesses and minimality separately.",
+        "domains": "The length parameters are natural numbers. A common nonempty finite alphabet and two nonempty finite state types support the complete deterministic witnesses.",
+        "evidence": {
+          "audit_sha256": "a6d6003f92f6f9736871acbdb8b0436ec8b56c8b13fb95f5f166d0062116e2e8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b88e4318e09bbb6cb1c35436e511762cd62dd03db4482c2a28d4e04ec34d3335"
+        },
+        "nonvacuity": "Every threshold assertion contains an actual word and a singleton image, so the comparison over shorter resets cannot make the threshold true for a nonsynchronizable automaton.",
+        "preparer": "site-publication-ca7bca5c84ae9acf9087a6980595db12736d7dec",
+        "reviewer": "site-review-ziX51YzanraEghIbwbahzGPLHm_ll3covF41dhpV4N0",
+        "source_sha256": "a1497ad4f5cce198fc3c7bcc64a6623319f90e3330df5aca581479f10e232f52",
+        "target_digest": "41904ef8431b47282809319ab7515d9fef6d3fd5214e1fc991d5da9b125d652d"
+      },
       "source": {
         "authors": [
           "Henning Fernau",
@@ -35,7 +59,7 @@
         "revision": "ca7bca5c84ae9acf9087a6980595db12736d7dec",
         "sha256": "a1497ad4f5cce198fc3c7bcc64a6623319f90e3330df5aca581479f10e232f52"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "41904ef8431b47282809319ab7515d9fef6d3fd5214e1fc991d5da9b125d652d"
     }
   }
